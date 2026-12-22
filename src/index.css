@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #090A0F;
+  --color-graphite: #11131C;
+  --color-graphite-elevated: #171A26;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-accent-cyan: #38C6D9;
+  --color-signal-online: #34D399;
+}
+
+:root {
+  --bg-obsidian: #090A0F;
+  --bg-graphite: #11131C;
+  --bg-graphite-elevated: #171A26;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-active: rgba(56, 198, 217, 0.36);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --accent-cyan: #38C6D9;
+  --accent-cyan-soft: rgba(56, 198, 217, 0.12);
+  --signal-online: #34D399;
+
+  --radius-bento: 16px;
+  --radius-control: 10px;
+  --radius-chip: 6px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-panel: 260ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-obsidian);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bento surface: depth via tone + subtle top hairline, no heavy drop shadows */
+.bento-surface {
+  background-color: var(--bg-graphite);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-bento);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    border-color var(--duration-ui) ease,
+    background-color var(--duration-ui) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-interactive:hover {
+    border-color: var(--border-hover);
+    background-color: var(--bg-graphite-elevated);
+  }
+}
+
+/* Tactile press feedback (emil-design-eng) */
+.btn-tactile {
+  border-radius: var(--radius-control);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    border-color var(--duration-ui) ease,
+    color var(--duration-ui) ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Stack chip */
+.stack-chip {
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+  transition:
+    border-color var(--duration-ui) ease,
+    background-color var(--duration-ui) ease,
+    color var(--duration-ui) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stack-chip:hover {
+    border-color: var(--border-active);
+    background-color: var(--accent-cyan-soft);
+  }
+}
+
+/* Single orchestrated Hero entrance (non-uniform short stagger) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-enter 380ms var(--ease-out) forwards;
+}
+
+.hero-stagger-1 {
+  animation-delay: 0ms;
+}
+
+.hero-stagger-2 {
+  animation-delay: 50ms;
+}
+
+.hero-stagger-3 {
+  animation-delay: 95ms;
+}
+
+.hero-stagger-4 {
+  animation-delay: 140ms;
+}
+
+/* Panel swap with subtle blur-free opacity + slight scale (>= 0.96, never 0) */
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.panel-reveal {
+  animation: panel-reveal var(--duration-panel) var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  .panel-reveal {
+    animation: none;
+  }
+
+  .btn-tactile:active {
+    transform: none;
+  }
+}
