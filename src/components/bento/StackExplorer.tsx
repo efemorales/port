@@ -10,7 +10,7 @@ export function StackExplorer() {
   return (
     <div
       id="stack"
-      className="bento-surface flex h-full flex-col justify-between p-6 sm:p-7"
+      className="bento-surface flex h-full scroll-mt-24 flex-col justify-between p-6 sm:p-7"
     >
       <div>
         <div className="flex items-center justify-between gap-3">
@@ -40,7 +40,7 @@ export function StackExplorer() {
                 aria-selected={selected}
                 aria-controls={`panel-${layer.id}`}
                 onClick={() => setActiveId(layer.id)}
-                className={`btn-tactile cursor-pointer px-3 py-2 text-left text-xs font-medium sm:text-[13px] ${
+                className={`btn-tactile min-h-[44px] cursor-pointer px-3 py-2.5 text-left text-xs font-medium sm:text-[13px] ${
                   selected
                     ? 'border border-[#38C6D9]/35 bg-[#38C6D9]/12 text-[#F1F5F9]'
                     : 'border border-transparent text-[#94A3B8] hover:bg-white/[0.04] hover:text-[#F1F5F9]'
@@ -77,7 +77,7 @@ export function StackExplorer() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 font-mono text-xs text-[#64748B]">
+      <div className="mt-6 flex flex-col gap-1 border-t border-white/[0.06] pt-4 font-mono text-xs text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
         <span>Enfoque híbrido</span>
         <span className="text-[#94A3B8]">Python · SQL · React · IA</span>
       </div>

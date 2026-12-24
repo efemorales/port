@@ -78,7 +78,7 @@ export function HeroSection() {
             <div className="hero-stagger hero-stagger-4 mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#trabajo"
-                className="btn-tactile inline-flex items-center gap-2 bg-[#38C6D9] px-5 py-2.5 text-sm font-semibold text-[#090A0F] hover:bg-[#52D3E4]"
+                className="btn-tactile inline-flex min-h-[44px] items-center gap-2 bg-[#38C6D9] px-5 py-2.5 text-sm font-semibold text-[#090A0F] hover:bg-[#52D3E4]"
               >
                 Explorar proyectos y stack
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function HeroSection() {
                 href={PROFILE.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-tactile inline-flex items-center gap-2 border border-white/[0.12] bg-[#11131C] px-5 py-2.5 text-sm font-medium text-[#F1F5F9] hover:border-white/[0.22] hover:bg-[#171A26]"
+                className="btn-tactile inline-flex min-h-[44px] items-center gap-2 border border-white/[0.12] bg-[#11131C] px-5 py-2.5 text-sm font-medium text-[#F1F5F9] hover:border-white/[0.22] hover:bg-[#171A26]"
               >
                 <Linkedin className="h-4 w-4 text-[#94A3B8]" aria-hidden="true" />
                 LinkedIn

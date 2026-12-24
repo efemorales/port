@@ -25,7 +25,7 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
             </h3>
           </div>
 
-          <div className="rounded-[10px] border border-[#38C6D9]/25 bg-[#38C6D9]/[0.08] px-3 py-2 text-right">
+          <div className="shrink-0 rounded-[10px] border border-[#38C6D9]/25 bg-[#38C6D9]/[0.08] px-3 py-2 text-left">
             <div className="font-mono text-sm font-medium text-[#38C6D9] tabular-nums sm:text-base">
               {project.metric}
             </div>

@@ -23,7 +23,7 @@ export function ContactSection() {
       aria-labelledby="heading-contacto"
       className="mx-auto max-w-6xl border-t border-white/[0.06] px-5 py-20 sm:px-8 sm:py-24"
     >
-      <div className="bento-surface relative overflow-hidden p-7 sm:p-10">
+      <div className="bento-surface relative overflow-hidden p-5 sm:p-10">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 font-mono text-xs text-[#34D399]">
@@ -46,9 +46,9 @@ export function ContactSection() {
             <button
               type="button"
               onClick={() => handleCopy('email', PROFILE.contact.email)}
-              className="btn-tactile flex w-full cursor-pointer items-center justify-between gap-3 border border-white/[0.12] bg-[#090A0F] px-4 py-3 text-left text-sm text-[#F1F5F9] hover:border-[#38C6D9]/45 hover:bg-[#171A26]"
+              className="btn-tactile flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 border border-white/[0.12] bg-[#090A0F] px-3.5 py-3 text-left text-sm text-[#F1F5F9] hover:border-[#38C6D9]/45 hover:bg-[#171A26] sm:gap-3 sm:px-4"
             >
-              <span className="flex min-w-0 items-center gap-3">
+              <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-[#38C6D9]" aria-hidden="true" />
                 <span className="truncate font-mono text-xs sm:text-[13px]">
                   {PROFILE.contact.email}
@@ -75,9 +75,9 @@ export function ContactSection() {
             <button
               type="button"
               onClick={() => handleCopy('phone', PROFILE.contact.phone)}
-              className="btn-tactile flex w-full cursor-pointer items-center justify-between gap-3 border border-white/[0.1] bg-[#090A0F] px-4 py-3 text-left text-sm text-[#CBD5E1] hover:border-white/[0.2] hover:bg-[#171A26]"
+              className="btn-tactile flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 border border-white/[0.1] bg-[#090A0F] px-3.5 py-3 text-left text-sm text-[#CBD5E1] hover:border-white/[0.2] hover:bg-[#171A26] sm:gap-3 sm:px-4"
             >
-              <span className="flex min-w-0 items-center gap-3">
+              <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-[#94A3B8]" aria-hidden="true" />
                 <span className="truncate font-mono text-xs sm:text-[13px]">
                   {PROFILE.contact.phone}
@@ -105,7 +105,7 @@ export function ContactSection() {
               href={PROFILE.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile inline-flex w-full items-center justify-center gap-2 bg-[#38C6D9] px-4 py-3 text-sm font-semibold text-[#090A0F] hover:bg-[#52D3E4]"
+              className="btn-tactile inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#38C6D9] px-4 py-3 text-sm font-semibold text-[#090A0F] hover:bg-[#52D3E4]"
             >
               <Linkedin className="h-4 w-4" aria-hidden="true" />
               Perfil de LinkedIn

@@ -1,6 +1,9 @@
 name: Publish dist to main
 
 on:
+  push:
+    branches:
+      - develop
   workflow_dispatch:
 
 permissions:

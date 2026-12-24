@@ -7,6 +7,11 @@
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # SPA fallback: rutas inexistentes sirven index.html en lugar de 404 genérico
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
 </IfModule>
 
 # Compresión Gzip para reducir el peso de JS/CSS (especialmente Three.js)
@@ -14,7 +19,7 @@
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml
 </IfModule>
 
-# Caché: index.html siempre fresco, assets con hash cacheados 1 año
+# Caché: index.html siempre fresco, assets con hash cacheados 1 año, archivos raíz sin hash 1 día
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
@@ -25,5 +30,9 @@
 
   <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "^(favicon\.svg|og-image\.(png|svg|webp))$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
   </FilesMatch>
 </IfModule>
