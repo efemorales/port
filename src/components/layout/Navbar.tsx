@@ -1,4 +1,5 @@
 import { PROFILE } from '../../data/portfolio';
+import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
   { href: '#trabajo', label: 'Trabajo' },
@@ -12,12 +13,9 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#inicio"
-          className="inline-flex min-h-[44px] items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[#F1F5F9] transition-colors duration-200 hover:text-[#38C6D9]"
+          className="group inline-flex min-h-[44px] items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[#F1F5F9] transition-colors duration-200 hover:text-[#38C6D9]"
         >
-          <span
-            className="inline-block h-2 w-2 rounded-full bg-[#38C6D9]"
-            aria-hidden="true"
-          />
+          <BrandLogo className="h-7 w-7 shrink-0 text-white transition-transform duration-200 group-hover:scale-[1.04] group-hover:text-[#38C6D9]" />
           <span>{PROFILE.displayName}</span>
         </a>
 

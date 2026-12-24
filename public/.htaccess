@@ -32,7 +32,7 @@
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  <FilesMatch "^(favicon\.svg|og-image\.(png|svg|webp))$">
+  <FilesMatch "^(favicon\.svg|logo\.svg|og-image\.(png|svg|webp))$">
     Header set Cache-Control "public, max-age=86400, must-revalidate"
   </FilesMatch>
 </IfModule>
